@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio — Arquitetura & Engenharia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --f-display: 'Cormorant Garamond', serif;
+      --f-body: 'Jost', sans-serif;
+      --ink: #1a1a18;
+      --ink2: #6b6b66;
+      --ink3: #9e9e99;
+      --surface: #f4f3ef;
+      --surface2: #eceae4;
+      --border: rgba(0,0,0,0.10);
+      --border2: rgba(0,0,0,0.20);
+      --radius: 8px;
+      --radius-lg: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #e8e6e0;
+        --ink2: #9e9e99;
+        --ink3: #6b6b66;
+        --surface: #1e1e1c;
+        --surface2: #252523;
+        --border: rgba(255,255,255,0.10);
+        --border2: rgba(255,255,255,0.20);
+      }
+      body { background: #141412; }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--f-body);
+      color: var(--ink);
+      background: #f9f8f5;
+      line-height: 1.7;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body { background: #141412; }
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 4rem;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 2rem;
+      border-bottom: 0.5px solid var(--border);
+      margin-bottom: 4rem;
+    }
+    .logo {
+      font-family: var(--f-display);
+      font-size: 22px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .nav-links { display: flex; gap: 2.5rem; }
+    .nav-links a {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink2);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--ink);
+      font-size: 22px;
+    }
+
+    /* HERO */
+    .hero { margin-bottom: 5rem; }
+    .hero-label {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ink2);
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-family: var(--f-display);
+      font-size: clamp(42px, 7vw, 68px);
+      font-weight: 300;
+      line-height: 1.05;
+      margin-bottom: 1.8rem;
+      letter-spacing: 0.02em;
+    }
+    .hero h1 em { font-style: italic; }
+    .hero p {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--ink2);
+      max-width: 480px;
+    }
+
+    /* DIVIDER */
+    .divider {
+      height: 0.5px;
+      background: var(--border);
+      margin: 3.5rem 0;
+    }
+
+    /* SECTION LABEL */
+    .section-label {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ink2);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 1rem;
+    }
+    .about-text {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--ink2);
+    }
+    .about-stats { display: flex; flex-direction: column; gap: 2rem; }
+    .stat-item {
+      border-left: 0.5px solid var(--border2);
+      padding-left: 1.2rem;
+    }
+    .stat-num {
+      font-family: var(--f-display);
+      font-size: 40px;
+      font-weight: 300;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink2);
+      margin-top: 4px;
+    }
+
+    /* PROJECTS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    .project-card {
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .project-card:hover {
+      border-color: var(--border2);
+      transform: translateY(-2px);
+    }
+    .project-thumb {
+      height: 200px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .project-thumb svg { width: 100%; height: 100%; }
+    .project-info { padding: 1.2rem 1.2rem 1.4rem; }
+    .project-tag {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink3);
+      margin-bottom: 6px;
+    }
+    .project-title {
+      font-family: var(--f-display);
+      font-size: 20px;
+      font-weight: 300;
+    }
+    .project-year {
+      font-size: 12px;
+      color: var(--ink2);
+      margin-top: 4px;
+    }
+
+    /* CONTACT */
+    .contact-block {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+    .contact-text h3 {
+      font-family: var(--f-display);
+      font-size: 34px;
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .contact-text p {
+      font-size: 13px;
+      color: var(--ink2);
+      font-weight: 300;
+    }
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-end;
+    }
+    .contact-link {
+      font-size: 13px;
+      letter-spacing: 0.05em;
+      color: var(--ink2);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.2s;
+    }
+    .contact-link:hover { color: var(--ink); }
+    .contact-link i { font-size: 15px; }
+
+    /* FOOTER */
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 0.5px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    footer p {
+      font-size: 11px;
+      color: var(--ink3);
+      letter-spacing: 0.1em;
+    }
+    footer a {
+      font-size: 11px;
+      color: var(--ink2);
+      text-decoration: none;
+      letter-spacing: 0.12em;
+    }
+    footer a:hover { color: var(--ink); }
+
+    /* RESPONSIVE */
+    @media (max-width: 640px) {
+      .wrap { padding: 1.5rem 1.2rem 3rem; }
+      .nav-links { display: none; }
+      .nav-toggle { display: block; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: var(--surface);
+        align-items: center;
+        justify-content: center;
+        gap: 2.5rem;
+        z-index: 100;
+      }
+      .nav-links.open a { font-size: 14px; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .contact-block { flex-direction: column; align-items: flex-start; }
+      .contact-links { align-items: flex-start; }
+      footer { flex-direction: column; gap: 8px; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <nav>
+      <a class="logo" href="#">Seu Nome</a>
+      <div class="nav-links" id="navLinks">
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <i class="ti ti-menu-2"></i>
+      </button>
+    </nav>
+
+    <section class="hero">
+      <p class="hero-label">Arquitetura & Engenharia</p>
+      <h1>Espaços que<br><em>inspiram</em> e<br>resistem ao tempo</h1>
+      <p>Projetos com rigor técnico e sensibilidade estética — da concepção ao detalhe construtivo.</p>
+    </section>
+
+    <div class="divider" id="sobre"></div>
+
+    <p class="section-label">Sobre</p>
+    <div class="about-grid">
+      <p class="about-text">
+        Arquiteto e engenheiro com sólida experiência em projetos residenciais, comerciais e urbanísticos.
+        Cada obra é tratada como uma oportunidade única de criar algo duradouro e significativo,
+        unindo funcionalidade, beleza e responsabilidade técnica.
+      </p>
+      <div class="about-stats">
+        <div class="stat-item">
+          <div class="stat-num">12+</div>
+          <div class="stat-label">Anos de experiência</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">48</div>
+          <div class="stat-label">Projetos entregues</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Premiações</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider" id="projetos"></div>
+
+    <p class="section-label">Projetos selecionados</p>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-thumb">
+          <svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg">
+            <rect x="40" y="70" width="260" height="100" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.3"/>
+            <rect x="40" y="70" width="260" height="10" fill="currentColor" opacity="0.07"/>
+            <line x1="40" x2="300" y1="120" y2="120" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
+            <rect x="100" y="120" width="50" height="50" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.3"/>
+            <rect x="190" y="120" width="50" height="50" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.3"/>
+            <line x1="40" x2="40" y1="70" y2="24" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2,3" opacity="0.2"/>
+            <line x1="300" x2="300" y1="70" y2="24" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2,3" opacity="0.2"/>
+            <line x1="28" x2="312" y1="24" y2="24" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
+            <text x="170" y="20" font-size="9" fill="currentColor" text-anchor="middle" font-family="Jost,sans-serif" letter-spacing="2" opacity="0.4">26.00 m</text>
+            <rect x="135" y="79" width="70" height="28" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
+            <text x="170" y="97" font-size="8" fill="currentColor" text-anchor="middle" font-family="Jost,sans-serif" letter-spacing="1" opacity="0.35">SALA PRINCIPAL</text>
+          </svg>
+        </div>
+        <div class="project-info">
+          <p class="project-tag">Residencial</p>
+          <p class="project-title">Casa Horizonte</p>
+          <p class="project-year">2024 — Porto Alegre, RS</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-thumb">
+          <svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg">
+            <rect x="95" y="20" width="150" height="160" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.3"/>
+            <line x1="95" x2="245" y1="55" y2="55" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
+            <line x1="95" x2="245" y1="90" y2="90" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
+            <line x1="95" x2="245" y1="125" y2="125" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
+            <line x1="170" x2="170" y1="20" y2="180" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
+            <text x="132" y="41" font-size="7.5" fill="currentColor" text-anchor="middle" font-family="Jost,sans-serif" letter-spacing="1" opacity="0.35">4° PISO</text>
+            <text x="132" y="76" font-size="7.5" fill="currentColor" text-anchor="middle" font-family="Jost,sans-serif" letter-spacing="1" opacity="0.35">3° PISO</text>
+            <text x="132" y="111" font-size="7.5" fill="currentColor" text-anchor="middle" font-family="Jost,sans-serif" letter-spacing="1" opacity="0.35">2° PISO</text>
+            <text x="132" y="146" font-size="7.5" fill="currentColor" text-anchor="middle" font-family="Jost,sans-serif" letter-spacing="1" opacity="0.35">1° PISO</text>
+            <text x="132" y="167" font-size="7.5" fill="currentColor" text-anchor="middle" font-family="Jost,sans-serif" letter-spacing="1" opacity="0.35">TÉRREO</text>
+            <rect x="205" y="125" width="40" height="35" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
+            <line x1="205" x2="245" y1="143" y2="143" stroke="currentColor" stroke-width="0.5" opacity="0.15"/>
+            <line x1="225" x2="225" y1="125" y2="160" stroke="currentColor" stroke-width="0.5" opacity="0.15"/>
+          </svg>
+        </div>
+        <div class="project-info">
+          <p class="project-tag">Comercial</p>
+          <p class="project-title">Edifício Lumen</p>
+          <p class="project-year">2023 — São Paulo, SP</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-thumb">
+          <svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="170" cy="100" r="70" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.3"/>
+            <circle cx="170" cy="100" r="44" fill="none" stroke="currentColor" stroke-width="0.5" stroke-dasharray="3,4" opacity="0.2"/>
+            <circle cx="170" cy="100" r="18" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
+            <line x1="100" x2="240" y1="100" y2="100" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2,3" opacity="0.2"/>
+            <line x1="170" x2="170" y1="30" y2="170" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2,3" opacity="0.2"/>
+            <text x="170" y="104" font-size="8" fill="currentColor" text-anchor="middle" font-family="Jost,sans-serif" letter-spacing="1" opacity="0.35">PRAÇA</text>
+            <rect x="26" y="88" width="38" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
+            <rect x="276" y="88" width="38" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
+            <text x="45" y="103" font-size="7" fill="currentColor" text-anchor="middle" font-family="Jost,sans-serif" opacity="0.35">NORTE</text>
+            <text x="295" y="103" font-size="7" fill="currentColor" text-anchor="middle" font-family="Jost,sans-serif" opacity="0.35">SUL</text>
+          </svg>
+        </div>
+        <div class="project-info">
+          <p class="project-tag">Urbanismo</p>
+          <p class="project-title">Praça da Convergência</p>
+          <p class="project-year">2022 — Curitiba, PR</p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-thumb">
+          <svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="170,18 265,170 75,170" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.3"/>
+            <line x1="170" x2="170" y1="18" y2="170" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2,3" opacity="0.2"/>
+            <line x1="122" x2="218" y1="94" y2="94" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
+            <line x1="145" x2="195" y1="56" y2="56" stroke="currentColor" stroke-width="0.5" stroke-dasharray="1,2" opacity="0.2"/>
+            <line x1="100" x2="240" y1="132" y2="132" stroke="currentColor" stroke-width="0.5" stroke-dasharray="1,2" opacity="0.2"/>
+            <rect x="152" y="136" width="36" height="34" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
+            <text x="275" y="158" font-size="8" fill="currentColor" font-family="Jost,sans-serif" letter-spacing="1" opacity="0.35">12.5m</text>
+            <text x="50" y="158" font-size="8" fill="currentColor" font-family="Jost,sans-serif" letter-spacing="1" opacity="0.35">H: 8m</text>
+          </svg>
+        </div>
+        <div class="project-info">
+          <p class="project-tag">Institucional</p>
+          <p class="project-title">Pavilhão Cultural</p>
+          <p class="project-year">2021 — Florianópolis, SC</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="divider" id="contato"></div>
+
+    <p class="section-label">Contato</p>
+    <div class="contact-block">
+      <div class="contact-text">
+        <h3>Vamos conversar<br>sobre seu projeto</h3>
+        <p>Disponível para novos projetos</p>
+      </div>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:seunome@email.com">
+          <i class="ti ti-mail" aria-hidden="true"></i> seunome@email.com
+        </a>
+        <a class="contact-link" href="https://linkedin.com" target="_blank" rel="noopener">
+          <i class="ti ti-brand-linkedin" aria-hidden="true"></i> LinkedIn
+        </a>
+        <a class="contact-link" href="tel:+5551900000000">
+          <i class="ti ti-phone" aria-hidden="true"></i> (51) 9 0000-0000
+        </a>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2026 · Seu Nome · Arquitetura & Engenharia</p>
+      <a href="mailto:seunome@email.com">seunome@email.com</a>
+    </footer>
+
+  </div>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const links = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      links.classList.toggle('open');
+      toggle.querySelector('i').className = links.classList.contains('open')
+        ? 'ti ti-x' : 'ti ti-menu-2';
+    });
+    links.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        links.classList.remove('open');
+        toggle.querySelector('i').className = 'ti ti-menu-2';
+      });
+    });
+  </script>
+</body>
+</html>
